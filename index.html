@@ -391,7 +391,13 @@ nav.nav-over .nav-links a { color: #1a1a1a; }
   .main-dots { display: none; }
   .nav-links { padding-left: 0; gap: 0.8rem; }
 }
-  
+
+/* 휴대폰에서 사진 위치 */
+@media (max-width: 600px) {
+  .main-slide img[src*="main-1"] { object-position: 25% center; }
+  .main-slide img[src*="main-2"] { object-position: 83% center; }
+}
+    
   </style>
 </head>
 <body>
