@@ -1348,5 +1348,82 @@ window.addEventListener('resize', function() {
     })();
   </script>
 
+  <script>
+(function () {
+  var SLIDE_TIME = 3000; // 넘어가는 시간 (3000 = 3초)
+
+  var slider = document.querySelector('.main-slider');
+  var nav = document.querySelector('nav');
+  var slides = Array.from(slider.querySelectorAll('.main-slide'));
+  var dots = document.createElement('div');
+  var now = 0, timer, startX = 0, startY = 0;
+  dots.className = 'main-dots';
+  slider.appendChild(dots);
+
+  function show(n) {
+    now = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle('on', i === now); });
+    Array.from(dots.children).forEach(function (d, i) { d.classList.toggle('on', i === now); });
+    clearTimeout(timer);
+    if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setTimeout(function () { show(now + 1); }, SLIDE_TIME);
+    }
+  }
+
+  function build() {
+    dots.innerHTML = '';
+    slides.forEach(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', (i + 1) + '번째 이미지');
+      b.onclick = function () { show(i); };
+      dots.appendChild(b);
+    });
+    if (slides.length) show(0);
+  }
+
+  // 파일이 없는 이미지는 자동으로 건너뛰기
+  function drop(s) {
+    if (slides.indexOf(s) < 0) return;
+    slides.splice(slides.indexOf(s), 1);
+    s.remove();
+    build();
+  }
+  slides.slice().forEach(function (s) {
+    var img = s.querySelector('img');
+    img.addEventListener('error', function () { drop(s); });
+    if (img.complete && !img.naturalWidth) drop(s);
+  });
+  build();
+
+  // 모바일: 좌우로 밀어서 넘기기
+  slider.addEventListener('touchstart', function (e) {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  slider.addEventListener('touchend', function (e) {
+    var x = e.changedTouches[0].clientX - startX;
+    var y = e.changedTouches[0].clientY - startY;
+    if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) show(now + (x < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // 이미지를 지나면 메뉴 배경을 다시 흰색으로
+  function navColor() {
+    nav.classList.toggle('nav-over', window.scrollY < slider.offsetHeight - 80);
+  }
+  window.addEventListener('scroll', navColor, { passive: true });
+  window.addEventListener('resize', navColor);
+  navColor();
+
+  // 아카이브 페이지 번호를 누르면 ARCHIVE 위치로 이동
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.pagination button')) {
+      document.getElementById('archive-title').scrollIntoView();
+    }
+  });
+})();
+</script>
+
+  
 </body>
 </html>
