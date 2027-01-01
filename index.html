@@ -6,6 +6,81 @@
   <link rel="icon" type="image/png" href="ms-icon-70x70.png">
   <title>paca kim</title>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500&family=Chiron+Hei+HK:wght@400;500&display=swap" rel="stylesheet">
+  
+  /* ─── MAIN SLIDER ─── */
+.main-slider {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  margin: -80px -8px 3.5rem;
+  overflow: hidden;
+  background: #eee;
+  touch-action: pan-y;
+}
+.main-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.main-slide.on { opacity: 1; }
+.main-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.main-dots {
+  position: absolute;
+  right: 2.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+.main-dots button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.main-dots button::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  transition: transform 0.3s;
+}
+.main-dots button.on::before { transform: scale(1.5); }
+
+/* 이미지 위에서는 메뉴 배경 투명 */
+nav {
+  transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s ease, background 0.3s ease;
+}
+nav.nav-over {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+nav.nav-over .nav-links a { color: #1a1a1a; }
+#archive-title { scroll-margin-top: 90px; }
+
+@media (max-width: 600px) {
+  .main-slider { margin-bottom: 2rem; }
+  .main-dots { display: none; }
+  .nav-links { padding-left: 0; gap: 0.8rem; }
+}
+  
+  
   <style>
     body {
       font-family: 'League Spartan', 'Chiron Hei HK', sans-serif;
@@ -329,10 +404,14 @@ footer p { font-size: 13px; color: #888; }
   </nav>
 
   <!-- HERO -->
-<section class="hero" style="flex-direction:column; align-items:center; text-align:center; padding:0 0 2rem;"
- <div style="text-align:center; margin-bottom:3rem;">
-<img src="main.JPG" alt="paca kim" style="width:100%; max-width:1200px; height:auto; object-fit:contain;">
-</div>
+<section class="main-slider" aria-label="paca kim works">
+  <div class="main-slide on"><img src="main-1.jpg" alt="paca kim"></div>
+  <div class="main-slide"><img src="main-2.jpg" alt="paca kim"></div>
+  <div class="main-slide"><img src="main-3.jpg" alt="paca kim"></div>
+  <div class="main-slide"><img src="main-4.jpg" alt="paca kim"></div>
+</section>
+
+<section class="hero" style="flex-direction:column; align-items:center; text-align:center; padding:0 0 2rem;">
 
   <div style="max-width:600px; margin-top:1.5rem;">
     <h2 id="archive-title" style="font-size:28px; font-weight:700; letter-spacing:0.12em; margin-bottom:1.2rem;">ARCHIVE</h2>
